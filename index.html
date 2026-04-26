@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>300일 기념 ❤️</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: sans-serif;
+    background: #ffe6f0;
+  }
+
+  .box {
+    margin-top: 100px;
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .heart {
+    position: fixed;
+    color: pink;
+    font-size: 24px;
+    animation: float 2s linear forwards;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-200px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 🔊 효과음 -->
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<!-- 🎵 배경음악 -->
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2021/09/06/audio_6b8b1a8b5f.mp3">
+</audio>
+</audio> id="bgm" loop volume="0.3">
+</audio>
+
+<button onclick="startMusic()">🎵 음악 켜기</button>
+
+<div class="box">
+  <h1 id="question">로딩중...</h1>
+  <div id="answers"></div>
+</div>
+
+<script>
+const quiz = [
+  {
+    question: "우리가 처음 만난 날은?",
+    answers: ["1월 8일", "7월 2일", "6월 3일"],
+    correct: 1
+  },
+  {
+    question: "내가 고백한 방법은?",
+    answers: ["대면", "카톡", "전화고백"],
+    correct: 1
+  },
+  {
+    question: "우리 처음 둘이서 논 장소는?",
+    answers: ["카페", "영화관", "물놀이터"],
+    correct: 2
+  },
+  {
+    question: "내가 제일 좋아하는 음식은?",
+    answers: ["치킨", "떡볶이", "피자"],
+    correct: 1
+  },
+  {
+    question: "내 생일은?",
+    answers: ["1월 18일", "6월 3일", "1월1일"],
+    correct: 0
+  },
+  {
+    question: "오늘은 무슨 날일까?",
+    answers: ["100일", "200일", "300일"],
+    correct: 2
+  },
+  {
+    question: "앞으로도 나랑 함께할꺼야?",
+    answers: ["당연하지 ❤️", "음...", "몰라"],
+    correct: 0
+  }
+];
+
+let current = 0;
+
+function startMusic() {
+  document.getElementById("bgm").play();
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "80%";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 2000);
+}
+
+function loadQuiz() {
+  if (current >= quiz.length) {
+    document.body.innerHTML = "<h1>300일 축하해 ❤️<br>진짜 많이 좋아해!</h1>";
+    return;
+  }
+
+  document.getElementById("question").innerText = quiz[current].question;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  quiz[current].answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = () => checkAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  if (index === quiz[current].correct) {
+    document.getElementById("correctSound").play();
+    createHeart();
+    current++;
+    loadQuiz();
+  } else {
+    document.getElementById("wrongSound").play();
+    alert("삐빅 ❌ 다시 생각해봐!");
+  }
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
